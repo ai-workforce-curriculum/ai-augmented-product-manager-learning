@@ -40,14 +40,15 @@ Each row is a sibling org: what you hand them, what they hand you, and the role 
 | Org | You hand them | They hand you | Your nearest counterpart |
 |-----|---------------|---------------|--------------------------|
 | AI Startup | Evidence of where AI changes the economics of a job, which is where the product and hiring bets are | Decisions about which AI tools the company adopts and how roles change, plus the training and time to adapt | [Startup Operations & Governance](https://github.com/ai-startup-curriculum/startup-operations-governance-curriculum) |
-| AI Governance | How AI is actually being used on the ground, including the shadow uses policy hasn't caught up with | Clear rules on what may be shared with which tools, and which uses need review, written so people can follow them | [AI Privacy Engineer](https://github.com/ai-governance-curriculum/ai-privacy-engineer-learning) |
+| AI Governance | How AI is actually being used on the ground, including the shadow uses policy hasn't caught up with | Clear rules on what may be shared with which tools, and which uses need review, written so people can follow them | [AI Agent Governance Engineer](https://github.com/ai-governance-curriculum/ai-agent-governance-engineer-learning) |
 | AI Engineering | Workflow requirements and failure reports from daily use, which tell builders what to fix and what to build next | Tools, agents, and integrations that fit how people actually work, with sensible defaults and guardrails | [AI Evaluation Engineer](https://github.com/ai-engineering-curriculum/ai-eval-engineer-learning) |
 | ML Engineering | Concrete examples of where model quality falls short on real tasks, the raw material for better evals and training data | Models that are better at real work, plus honest documentation of what they're bad at | [AI Data Engineer](https://github.com/ml-engineering-curriculum/ai-data-engineer-learning) |
 | AI Infrastructure | Real usage patterns and pain points (latency, limits, outages) from people whose day depends on the tools | Reliable, fast, well-documented AI tools with clear limits, so a working day doesn't stall on an outage or a rate limit | [AI/ML Platform Engineer](https://github.com/AI-Infra-Curriculum/ai-infra-ml-platform-learning) |
 
 ## Your ladder
 
-- **Before this role:** [AI-Assisted Software Engineer](https://github.com/ai-workforce-curriculum/ai-assisted-software-engineer-learning), [AI-Augmented Data Analyst](https://github.com/ai-workforce-curriculum/ai-augmented-analyst-learning)
+- **Before this role:** [AI Workflow Specialist](https://github.com/ai-workforce-curriculum/ai-workflow-specialist-learning)
+- **Alongside it (same level):** [AI-Augmented Consultant](https://github.com/ai-workforce-curriculum/ai-augmented-consultant-learning), [Prompt Engineer](https://github.com/ai-workforce-curriculum/prompt-engineer-learning)
 - **After this role:** [AI-Augmented Team Manager](https://github.com/ai-workforce-curriculum/ai-augmented-team-manager-learning)
 
 ## Scenario: One model upgrade, six orgs
