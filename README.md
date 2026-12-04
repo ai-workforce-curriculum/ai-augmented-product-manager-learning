@@ -6,7 +6,7 @@
 
 Runs product work with AI in the loop: research synthesis, specs and PRDs that double as agent context, prototyping with coding agents, judging output quality, and shipping faster without shipping worse.
 
-> **Status**: scaffolded by `aicg org bootstrap-role`. The curriculum is not authored yet. Run `aicg org research` and `aicg org daily` to drive the autonomous fill-in loop.
+> **Status**: curriculum plan authored 2026-12-04 — 11 modules + 3 projects (~270 h) grounded in ~100 postings across nine title variants (35 catalogued, 20 with verbatim requirements) over the 2026-09-01 → 2026-12-01 window. [`mod-001-the-delegation-decision`](lessons/mod-001-the-delegation-decision/README.md) is written; the remaining modules and projects are planned for subsequent autonomous content cycles. See [CURRICULUM.md](CURRICULUM.md) for the module/project map and [JOB_REQUIREMENTS.md](JOB_REQUIREMENTS.md) for the requirements-to-coverage map.
 
 ## Layout
 
