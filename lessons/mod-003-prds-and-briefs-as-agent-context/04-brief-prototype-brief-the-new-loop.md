@@ -79,7 +79,7 @@ Pick a small feature from [Chapter 2](02-the-five-slots-of-an-agent-ready-brief.
 **Refining to brief v2.**
 
 - Escalation path now specifies the shape of the Slack message: a four-line human-readable summary with the customer ID, the triggered rule, the recommended action, and a link to the audit note. (Addresses observation 1.)
-- Acceptance criterion rewritten: "email body contains the exact string `ending in ` followed by the four-character substring from `card.last4`, e.g. `ending in 4242`." (Addresses observation 2.)
+- Acceptance criterion rewritten: "email body contains the exact string `ending in` followed by a single space and the four-character substring from `card.last4`, e.g. `ending in 4242`." (Addresses observation 2.)
 - Decision boundary adds: "the agent MUST query `crm.recent_replies(customer_id, last_n=3)` and escalate if any reply body contains the case-insensitive string `cancel`." The brief now tells the agent *where to check*, not just the rule. (Addresses observation 4.)
 - Criterion 3 passed and so did the vanilla case; those slots are stable for now.
 

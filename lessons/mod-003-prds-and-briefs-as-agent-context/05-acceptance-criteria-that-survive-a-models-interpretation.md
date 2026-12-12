@@ -143,7 +143,7 @@ A criterion that passes all four moves looks like this:
 
 > **Criterion 2: email body references the card.**
 >
-> *Shape.* The email body contains the exact string `ending in `, followed immediately by four digits from `card.last4`. The four digits match the regex `^[0-9]{4}$`.
+> *Shape.* The email body contains the exact string `ending in` followed by a single space and then four digits from `card.last4`. The four digits match the regex `^[0-9]{4}$`.
 >
 > *Worked example.* For `card.last4 = "4242"`, the body contains `ending in 4242` once.
 >
