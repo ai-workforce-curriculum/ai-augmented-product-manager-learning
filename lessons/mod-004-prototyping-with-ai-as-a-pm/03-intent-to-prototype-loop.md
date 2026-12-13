@@ -121,7 +121,7 @@ The budget is not arbitrary. It encodes three constraints:
 
 - **Attention.** A PM can give the loop undivided attention for roughly two hours before context switches start eating the time. Blocks longer than two hours usually fragment; blocks shorter than two hours do not reach step 4 honestly.
 - **Reversibility.** A two-hour investment is cheap enough that killing the prototype feels fine. A twelve-hour investment creates a sunk-cost gravity well that corrupts the kill decision. The budget is a kill-friendliness mechanism.
-- **Interview parity.** The bar GreenSky names — *"demonstrate during interviews"*<!-- needs-research: confirm GreenSky posting URL and quote --> — is assessed on a block of comparable length. If your weekly practice is twelve-hour polished-prototype sessions, you will struggle to show fluency in the sixty minutes an interviewer gives you.
+- **Interview parity.** The bar GreenSky names — *"demonstrate it during the interview process"* — is assessed on a block of comparable length. If your weekly practice is twelve-hour polished-prototype sessions, you will struggle to show fluency in the sixty minutes an interviewer gives you.
 
 ## Common mistakes
 

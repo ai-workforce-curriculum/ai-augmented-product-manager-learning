@@ -4,7 +4,7 @@
 
 A PM who knows every tool is a PM who reaches for the wrong one under time pressure. The goal of this chapter is a **small daily stack** — two or three tools you use so often that the choice happens before you think about it — plus the honest shape of the rest of the field, so you know which tool to pick up on the day a specific feature demands it.
 
-Faros AI's hire bar names the artefact directly: *"you have seriously experimented with modern AI-native tools... and have opinions on where each of them wins and loses."*<!-- needs-research: confirm Faros AI posting URL and exact quote --> The opinion is produced by a lab, not by a marketing page. [Exercise 01](exercises/exercise-01-build-the-same-prototype-in-three-tools-and-compare.md) is the lab; this chapter is the pre-reading.
+Faros AI's "Product Manager, AI Native Initiatives" posting ([jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6](https://jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6)) names the artefact directly: *"You have seriously experimented with modern AI-native tools (Cursor, Claude Code, Codex, Devin, v0, Replit Agent, or equivalents) and have opinions on where each of them wins and loses."* The opinion is produced by a lab, not by a marketing page. [Exercise 01](exercises/exercise-01-build-the-same-prototype-in-three-tools-and-compare.md) is the lab; this chapter is the pre-reading.
 
 ## The field, honestly
 
@@ -16,7 +16,7 @@ The tools worth learning right now break into four rough categories by what they
 - **Sweet spot.** Changes to a codebase you already own and ship from. Multi-file edits, refactors, test-writing, bug-hunts across a large repo. The output goes through your normal review and CI.
 - **Failure mode.** Starting from zero. Asking Claude Code to "build me a scheduling app" is a worse experience than asking Lovable or v0 for the same thing — the agent assumes a repo, a stack, and conventions you have not given it. Also: a weak brief here produces plausible-but-wrong edits across many files, which is harder to recover from than a weak brief in a single-file tool.
 - **What a PM uses it for.** Small, scoped changes against an existing repo (Chapter 5's responsible-PR scope). Not for greenfield prototypes.
-- **Primary docs.** [docs.claude.com/en/docs/claude-code](https://docs.claude.com/en/docs/claude-code) · [cursor.com/docs](https://cursor.com/docs) · [openai.com/codex](https://openai.com/codex)<!-- needs-research: confirm all three URLs resolve to current canonical docs pages as of the current content cycle -->
+- **Primary docs.** [code.claude.com/docs](https://code.claude.com/docs) · [cursor.com/docs](https://cursor.com/docs) · [openai.com/codex](https://openai.com/codex)
 
 ### 2. From-brief fullstack prototype tools (Lovable, Replit Agent, Bolt)
 
@@ -24,7 +24,7 @@ The tools worth learning right now break into four rough categories by what they
 - **Sweet spot.** Turning a one-paragraph intent into a thing you can click and share. The first prototype in Chapter 3's intent-to-prototype loop almost always lives here.
 - **Failure mode.** Attempting to evolve into production. These tools are optimised for speed-to-first-prototype; the code they produce is rarely the shape your engineering team wants to maintain. The second failure mode is scope creep — the "add dark mode, add OAuth, add Stripe" trap that silently drags the prototype past its purpose.
 - **What a PM uses it for.** Chapter 3's loop. Also: "what does this intent look like in a working UI?" the same afternoon a stakeholder asks.
-- **Primary docs.** [docs.lovable.dev](https://docs.lovable.dev) · [docs.replit.com](https://docs.replit.com) · [bolt.new](https://bolt.new)<!-- needs-research: confirm docs URLs for Lovable and Replit Agent; the vendor doc paths change frequently -->
+- **Primary docs.** [docs.lovable.dev](https://docs.lovable.dev) · [docs.replit.com/chat/agent-modes](https://docs.replit.com/chat/agent-modes) · [bolt.new](https://bolt.new)
 
 ### 3. Single-component / UI-first generators (v0 by Vercel, Figma Make)
 
@@ -32,7 +32,7 @@ The tools worth learning right now break into four rough categories by what they
 - **Sweet spot.** Iterating on a single screen, a single component, a small flow. v0 produces React/Tailwind code you can lift into an existing codebase; Figma Make produces designs that export cleanly back to Figma or forward to a frontend.
 - **Failure mode.** Trying to build an app. These tools want to produce one screen very well, not a system. If you find yourself opening ten tabs of v0 outputs, you want Lovable.
 - **What a PM uses it for.** "The empty state is wrong, show me three options." "Rewrite this form with inline validation." "What if the search had filters on the left?"
-- **Primary docs.** [v0.app/docs](https://v0.app/docs) · [help.figma.com](https://help.figma.com) (search for "Figma Make")<!-- needs-research: confirm Figma Make documentation URL; feature was renamed from "Figma AI" and docs URL may have shifted -->
+- **Primary docs.** [v0.app/docs](https://v0.app/docs) · [help.figma.com/hc/en-us/categories/31304285531543-Figma-Make](https://help.figma.com/hc/en-us/categories/31304285531543-Figma-Make)
 
 ### 4. Model-chat with code execution (Claude, ChatGPT, Gemini with code interpreter)
 

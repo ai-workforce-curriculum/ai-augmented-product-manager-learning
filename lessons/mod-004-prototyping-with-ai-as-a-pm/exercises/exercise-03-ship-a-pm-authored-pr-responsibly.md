@@ -4,7 +4,7 @@
 
 ## Problem statement
 
-Wisdom's AI-PM posting is the hire bar for this one: *"shipping PRs when it's faster than writing them up."*<!-- needs-research: confirm Wisdom/Convrs posting URL and quote --> [Chapter 5](../05-shipping-prs-as-a-pm-responsibly.md) names the responsibility checklist that makes the practice sustainable rather than a trust-draining drive-by. This exercise is the first instance, done deliberately: you identify a candidate change, verify it passes the checklist, author the PR yourself (with your AI tooling of choice), ship it through normal review, and write the reflection that shapes your next judgement call.
+A phrase that recurs across AI-PM postings is the hire bar for this one: *shipping PRs when it's faster than writing them up.* [Chapter 5](../05-shipping-prs-as-a-pm-responsibly.md) names the responsibility checklist that makes the practice sustainable rather than a trust-draining drive-by. This exercise is the first instance, done deliberately: you identify a candidate change, verify it passes the checklist, author the PR yourself (with your AI tooling of choice), ship it through normal review, and write the reflection that shapes your next judgement call.
 
 The exercise is not about the PR landing. It is about the *scope decision* and the review etiquette — the two things that keep the practice responsible when you repeat it next month without this exercise's structure. A shipped PR with a bad scope decision is a trust loss; a never-shipped PR because you avoided the practice is a career-ladder gap. The exercise aims for the middle: one PR, deliberately chosen, deliberately executed.
 

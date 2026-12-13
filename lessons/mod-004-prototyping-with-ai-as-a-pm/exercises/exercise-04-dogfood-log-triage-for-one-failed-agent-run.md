@@ -4,7 +4,7 @@
 
 ## Problem statement
 
-Faros AI's hire bar expects the PM to diagnose agent failures from logs rather than hand them to engineering unread.<!-- needs-research: confirm Faros AI posting URL and the "dig into logs" wording --> [Chapter 6](../06-dogfood-and-log-triage.md) names the PM-owned diagnostic loop: run → logs → isolate → write-up → hand-off. This exercise is the first instance of that loop, run on one real failure.
+Faros AI's hire bar ([jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6](https://jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6)) expects the PM to diagnose agent failures from logs rather than hand them to engineering unread: *"You dogfood aggressively and dig into the logs to understand why an agent failed."* [Chapter 6](../06-dogfood-and-log-triage.md) names the PM-owned diagnostic loop: run → logs → isolate → write-up → hand-off. This exercise is the first instance of that loop, run on one real failure.
 
 The failure can be your own prototype's (if you have one that misbehaved) or a captured sample (your team's shipped agent, or a public example). Either source is valid; what matters is that the failure is *real* — a synthetic failure does not exercise the diagnostic muscle in the same way. Real failures have context the synthetic kind lacks: the specific input that triggered it, the specific tool-call chain that went wrong, the specific expected-vs-actual delta that made someone notice.
 

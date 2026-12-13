@@ -4,7 +4,7 @@
 
 ## Problem statement
 
-Faros AI's AI-PM posting names the artefact the hire bar actually wants: *"you have seriously experimented with modern AI-native tools... and have opinions on where each of them wins and loses."*<!-- needs-research: confirm Faros AI posting URL and quote --> You cannot produce that opinion from marketing pages, from a vendor demo, or from one short session with one tool. You produce it by building **the same prototype** in multiple tools on the same afternoon and writing down where each one surprised you — pleasantly, unpleasantly, or both.
+Faros AI's "Product Manager, AI Native Initiatives" posting ([jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6](https://jobs.ashbyhq.com/faros-ai/11413be9-77d0-40e7-957a-687c347146d6)) names the artefact the hire bar actually wants: *"You have seriously experimented with modern AI-native tools (Cursor, Claude Code, Codex, Devin, v0, Replit Agent, or equivalents) and have opinions on where each of them wins and loses."* You cannot produce that opinion from marketing pages, from a vendor demo, or from one short session with one tool. You produce it by building **the same prototype** in multiple tools on the same afternoon and writing down where each one surprised you — pleasantly, unpleasantly, or both.
 
 This exercise is that lab. You pick one concrete feature from your current work, build a prototype of it in **three** tools drawn from [Chapter 2](../02-the-modern-prototyping-stack.md)'s categories, and write a comparison note that an interviewer would read and trust. The note is the deliverable. The prototypes are the evidence.
 

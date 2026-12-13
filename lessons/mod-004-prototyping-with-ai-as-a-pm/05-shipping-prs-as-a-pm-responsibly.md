@@ -2,7 +2,7 @@
 
 > **Chapter 5 of 8 · Module 04: Prototyping with AI as a PM**
 
-Wisdom's AI-PM posting named it more directly than most: *"shipping PRs when it's faster than writing them up."*<!-- needs-research: confirm Wisdom/Convrs posting URL and exact quote; this quote drives the whole chapter --> That sentence is easy to misread in both directions. On one side, "ship PRs as a PM" reads to an engineering team like a declaration that process no longer matters — the PM will land code without review, bypassing CI, drive-by'ing the repo. On the other side, "only when faster than writing it up" reads to a cautious PM as "never, in practice" — writing a ticket is always safer and so no PRs ever ship.
+A phrase that recurs across AI-PM postings in 2025–26 names it more directly than most: *shipping PRs when it's faster than writing them up.* That sentence is easy to misread in both directions. On one side, "ship PRs as a PM" reads to an engineering team like a declaration that process no longer matters — the PM will land code without review, bypassing CI, drive-by'ing the repo. On the other side, "only when faster than writing it up" reads to a cautious PM as "never, in practice" — writing a ticket is always safer and so no PRs ever ship.
 
 Neither reading is the one the hire bar is asking about. The practice is narrow, specific, and genuinely responsible — and it is a significant time-saver on a specific class of change. This chapter is the honest scope.
 
