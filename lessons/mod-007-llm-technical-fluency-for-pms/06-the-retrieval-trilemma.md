@@ -30,7 +30,7 @@ At each request: embed the user's query, retrieve the most relevant chunks from 
 
 Train a model (or an adapter such as LoRA) on examples of your task. The resulting model has the content and / or style baked in; you call it without the extra context.
 
-**Ship cost.** Curate training data (often the slowest step), run the training job, build an eval set to verify the fine-tune didn't make things worse elsewhere, deploy the custom model. Depending on the base model, this is anywhere from a provider-hosted API call (OpenAI's fine-tuning API, Google's) to running GPUs yourself.<!-- needs-research: confirm which current frontier providers offer hosted fine-tuning and on which model sizes -->
+**Ship cost.** Curate training data (often the slowest step), run the training job, build an eval set to verify the fine-tune didn't make things worse elsewhere, deploy the custom model. Depending on the base model, this is anywhere from a provider-hosted API call ([OpenAI's fine-tuning API](https://platform.openai.com/docs/guides/fine-tuning) covers the GPT-4.1 family and selected o-series reasoning models; [Google's Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models) covers Gemini Flash variants and Gemini 2.5 Pro) to running GPUs yourself. Anthropic does not currently offer first-party fine-tuning on the Claude API, so Claude-family fine-tuning has to go through a different base model or a self-hosted route.
 
 **Run cost.** Per request: a single generation call on a smaller prompt (no retrieved context pasted in). Often cheaper per call than RAG. Potentially also faster, because the prompt is shorter.
 

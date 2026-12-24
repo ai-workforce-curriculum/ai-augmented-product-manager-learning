@@ -59,7 +59,7 @@ Mod-003 ([acceptance criteria that survive a model's interpretation](../mod-003-
 The model can produce free-form text or a specific structure (JSON, XML tags, markdown, a specific delimiter format). The output format is a **contract** with the rest of the application:
 
 - **Free-form text.** Fine for chat UIs, drafts, anything a human reads. Bad for anything an application parses.
-- **Structured output (JSON).** The application can parse and act on the output. Current frontier providers support "JSON mode" or "structured output" that constrains the model to valid JSON against a schema you specify. Much more reliable than asking in the prompt.<!-- needs-research: confirm current support and names for structured-output modes across Anthropic, OpenAI, and Google -->
+- **Structured output (JSON).** The application can parse and act on the output. Current frontier providers constrain the model to valid JSON against a schema you specify — OpenAI's [Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) (strict JSON Schema), Anthropic's [JSON outputs and strict tool use](https://docs.anthropic.com/en/docs/build-with-claude/structured-outputs), and Google's [controlled generation / structured output](https://ai.google.dev/gemini-api/docs/structured-output). Much more reliable than asking in the prompt.
 - **Tool call.** The model doesn't return text at all; it returns a structured tool invocation ([Chapter 7](07-tool-calling-agents-and-mcp.md)). For actions, this is cleaner than parsing JSON out of text.
 - **Hybrid.** Model returns a brief free-form answer plus structured metadata (confidence, citations). Common in RAG and classification features.
 
@@ -71,7 +71,7 @@ The PM owns the choice: *what does the downstream application need?* The enginee
 
 The `prompt-engineer` peer role at level 30 owns:
 
-- **Choosing the specific prompting pattern** — zero-shot, few-shot, chain-of-thought, tree-of-thought, self-consistency, reflexion. These are craft; what matters is the engineer picks one that passes evals.<!-- needs-research: confirm level-30 scope statement for the `prompt-engineer` role in the AI Workforce curriculum -->
+- **Choosing the specific prompting pattern** — zero-shot, few-shot, chain-of-thought, tree-of-thought, self-consistency, reflexion. These are craft; what matters is the engineer picks one that passes evals. The `prompt-engineer` sibling track is positioned as a peer at level 30 (AI Workforce family); see [CURRICULUM.md](../../CURRICULUM.md) for the scope boundary.
 - **Prompt-pattern versioning and evaluation.** When the prompt changes, which eval set does it have to clear? This is `prompt-engineer`'s craft and mod-002's discipline, run together.
 - **Model-specific tuning.** The same prompt can produce different results across providers and model versions; a `prompt-engineer` knows the current model's specific quirks.
 - **Defense-in-depth against prompt injection.** The product-level refusal set is the PM's; the specific prompt-level defences (instruction placement, delimiters, parsing-side sanitisation) are the engineer's.

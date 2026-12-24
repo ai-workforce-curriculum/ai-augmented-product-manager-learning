@@ -11,10 +11,10 @@ This module exists to make sure the next time she asks, you have a view — a ch
 Two patterns in recent AI-PM hiring make the technical-fluency bar explicit:
 
 > *"Deep familiarity with the current AI landscape—LLMs, AI agents, embedding models, RAGs, MCPs."*
-> — Oxylabs, AI-PM job posting (post-07).<!-- needs-research: confirm the exact quoted wording and posting date -->
+> — Oxylabs, Product Manager (Native AI Products & New Ventures), posted 2026-09-23 (post-07).
 
 > *"Strong technical foundations in software systems, APIs, SDKs, and familiarity with agents, tool-calling, LLM applications, and RAG systems."*
-> — Articul8, senior AI-PM posting (post-18).<!-- needs-research: confirm the exact quoted wording and posting date -->
+> — Articul8, Builder Product Manager, AI Platform & Agentic Workflows, posted 2026-12-01 (post-18).
 
 Both bars read as a list of acronyms. What they mean, operationally, is: *we have been burned by PMs who nodded along and shipped specs that didn't survive first contact with the system diagram.* The hire bar is not "you can implement a vector store." It is "you can read a system-design doc for an AI feature, ask three good trade-off questions, and not have the architect humour you."
 

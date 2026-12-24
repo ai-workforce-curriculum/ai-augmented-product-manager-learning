@@ -10,13 +10,13 @@ The engineer draws a box labelled "embedding model," an arrow into a box labelle
 
 ## What an embedding is, at the product level
 
-An **embedding** is a numerical representation of a piece of content — a sentence, a paragraph, a document, an image, a user action — produced by an **embedding model**. The output is a list of numbers (a **vector**) of fixed length, typically 256 to 3072 numbers depending on the model.<!-- needs-research: confirm typical embedding dimensionalities for current models (OpenAI text-embedding-3-small / large, Voyage, Cohere, Google) -->
+An **embedding** is a numerical representation of a piece of content — a sentence, a paragraph, a document, an image, a user action — produced by an **embedding model**. The output is a list of numbers (a **vector**) of fixed length, typically 256 to 3072 numbers depending on the model (e.g., [OpenAI `text-embedding-3-small` 1536 / `-3-large` 3072](https://platform.openai.com/docs/guides/embeddings), Voyage `voyage-3-large` 1024, Cohere `embed-v4` 1536, Google `gemini-embedding-2` 3072 default). Several current models expose a Matryoshka option that lets you truncate the vector to a smaller size if your store needs it.
 
 Three product-level facts:
 
 1. **Similar meaning → similar vector.** Two sentences that mean approximately the same thing produce vectors that are close together (by cosine similarity or dot product). "How do I reset my password?" and "I forgot my password, what now?" embed near each other even though they share only a few words. "How do I reset my password?" and "What's the weather today?" embed far apart.
 2. **Embeddings are static and deterministic.** For a given embedding model, the same input always produces the same vector. Unlike generation ([Chapter 2](02-the-llm-api-as-the-core-primitive.md)), there's no sampling — embeddings behave like a hash function.
-3. **Embeddings are cheap.** Per-token pricing for embedding models is typically one to two orders of magnitude cheaper than generation on the same provider.<!-- needs-research: confirm current embedding pricing across major providers (OpenAI, Voyage, Cohere, Google) -->
+3. **Embeddings are cheap.** Per-token pricing for embedding models is typically one to two orders of magnitude cheaper than generation on the same provider — current rates are roughly $0.02/1M input tokens for [OpenAI `text-embedding-3-small`](https://platform.openai.com/docs/guides/embeddings), $0.13/1M for `-3-large`, $0.06–0.18/1M for Voyage models, $0.12/1M for Cohere `embed-v4`, and $0.20/1M for Google `gemini-embedding-2`.
 
 The PM-relevant question is: *when do I need a representation that says "similar meaning" rather than "same words"?* Everything else about embeddings is implementation.
 
@@ -24,12 +24,12 @@ The PM-relevant question is: *when do I need a representation that says "similar
 
 A **vector store** (also called a **vector database** or **vector index**) is a database specialised for one operation: *given a query vector, find the N closest vectors in the index.* That operation is **similarity search** (or **nearest-neighbour search**).
 
-Examples: FAISS (library), pgvector (PostgreSQL extension), Pinecone, Weaviate, Qdrant, Chroma, Elastic/OpenSearch with vector support, Milvus.<!-- needs-research: confirm current vendor landscape and whether any of these have been deprecated or acquired -->
+Examples: FAISS (library), pgvector (PostgreSQL extension), Pinecone, Weaviate, Qdrant, Chroma, Elastic/OpenSearch with vector support, Milvus. All of these remain active as of late 2026; the broader market trend is that general-purpose databases (Postgres via pgvector, MongoDB, SQL Server, Snowflake) have added native vector search, pushing the pure-play vendors to compete on hybrid search, scale, and cost.
 
 At the product level the only things that matter are:
 
 - **Scale.** How many items are in the index? From "a few thousand" (an in-memory FAISS fits fine) to "hundreds of millions" (a dedicated vector DB and some ops work are needed). Scale changes vendor choice and cost.
-- **Latency.** Similarity search at modest scale (<10M items) is typically single-digit to low-double-digit milliseconds. At scale or with hybrid filters, latency climbs.<!-- needs-research: confirm typical latency numbers for pgvector, Pinecone, and Qdrant at ~10M-vector scale with and without metadata filters -->
+- **Latency.** Similarity search at modest scale is typically fast enough that it is not the bottleneck in a RAG pipeline. At larger scale or with heavy metadata filtering, latency climbs and the engineer's vendor and index choice start to matter — ask them to benchmark on your corpus rather than trusting marketing numbers.
 - **Freshness.** When new content arrives, how long before it's searchable? This can be seconds (streaming ingestion) to hours (batch re-indexing). This is the **retrieval freshness vs. staleness** trade-off that shows up as the third question in [Chapter 9](09-the-three-trade-off-questions.md).
 - **Metadata filtering.** Can you filter by "only documents from the last 30 days" or "only documents the user has permission to see"? Critical for multi-tenant and access-controlled RAG. Some stores handle this well; others fall over.
 
@@ -50,7 +50,7 @@ Three failure modes a PM should know:
 
 ### Keyword-exact retrieval
 
-If the user's query is "what does error 403 mean," they often want the specific document with the string "403" in it — not the document about authentication best practices. Pure vector search can miss the exact-keyword match. Production systems usually combine vector search with keyword search (**hybrid search**, often BM25 + vectors + a re-ranker). "Vector search is better than keyword search" is a product myth; the right answer is *both*.<!-- needs-research: confirm this is still the state of the art; hybrid search with learned re-ranking is dominant but exact state varies -->
+If the user's query is "what does error 403 mean," they often want the specific document with the string "403" in it — not the document about authentication best practices. Pure vector search can miss the exact-keyword match. Production systems usually combine vector search with keyword search — the dominant pattern as of late 2026 is **hybrid search** (BM25 + dense vectors, fused via reciprocal rank fusion) followed by a neural re-ranker. "Vector search is better than keyword search" is a product myth; the right answer is *both*.
 
 ### Multi-step reasoning
 
@@ -69,7 +69,7 @@ One product-level decision on the ingestion side matters: **how do you break the
 - **Per-fixed-token-window** (e.g., 512 tokens with 50-token overlap). Common; preserves context across boundaries but may split mid-thought.
 - **Per-semantic-chunk** (clustering-based or rule-based). More effort; often better for QA.
 
-The chunking choice directly shapes the quality of retrieval. A support-article RAG that chunks per-page retrieves whole pages; a RAG that chunks per-paragraph returns the specific paragraph that answered the question. The PM owns the question *"what is the useful unit of answer?"*; the engineer picks the chunking strategy.<!-- needs-research: include any recent primary source on chunking strategies affecting retrieval quality — there is a lot of practitioner writing but less canonical literature -->
+The chunking choice directly shapes the quality of retrieval. A support-article RAG that chunks per-page retrieves whole pages; a RAG that chunks per-paragraph returns the specific paragraph that answered the question. The PM owns the question *"what is the useful unit of answer?"*; the engineer picks the chunking strategy. For the primary literature on how granularity affects retrieval quality, see [Chen et al., *"Dense X Retrieval: What Retrieval Granularity Should We Use?"*, EMNLP 2024](https://arxiv.org/abs/2312.06648) and [Sarthi et al., *"RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval"*, ICLR 2024](https://arxiv.org/abs/2401.18059).
 
 ## What you commission vs. what the engineer builds
 

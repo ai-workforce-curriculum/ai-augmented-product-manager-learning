@@ -41,17 +41,17 @@ And the response, roughly:
 
 That is the whole primitive. Everything else in this module — embeddings, vector stores, RAG, tools, agents, MCP — is scaffolding around calls of this shape.
 
-The exact fields differ by provider and change version-to-version; the primary documentation is the authoritative source.<!-- needs-research: confirm current canonical reference URLs for Anthropic Messages, OpenAI Chat Completions, and Gemini generateContent -->
+The exact fields differ by provider and change version-to-version; the primary documentation is the authoritative source — [Anthropic Messages](https://docs.anthropic.com/en/api/messages), [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat/create), [Google Gemini `generateContent`](https://ai.google.dev/api/generate-content).
 
 ## Tokens, not characters
 
-The model does not see characters or words — it sees **tokens**, discrete units produced by a tokenizer. A token is roughly 3–4 characters of English text or about ¾ of a word on average, but the mapping is not linear: whitespace, punctuation, rare words, code, non-Latin scripts, and emoji all tokenize differently.<!-- needs-research: confirm the current rule-of-thumb for Claude and GPT tokenizers; Anthropic and OpenAI both publish tokenizer tools -->
+The model does not see characters or words — it sees **tokens**, discrete units produced by a tokenizer. A token is roughly 3–4 characters of English text or about ¾ of a word on average, but the mapping is not linear: whitespace, punctuation, rare words, code, non-Latin scripts, and emoji all tokenize differently. Both Anthropic and OpenAI publish tokenizer references ([Anthropic glossary](https://docs.anthropic.com/en/docs/about-claude/glossary), [OpenAI tokenizer tool](https://platform.openai.com/tokenizer)); when you need an exact count for a specific model, use them.
 
 Three practical implications:
 
 1. **Tokens are the unit of billing.** Providers price per million input tokens and per million output tokens, almost always with output more expensive than input. "This feature costs $0.02 per request" reduces to "this feature uses N input tokens and M output tokens at the provider's current rate."
 2. **Tokens are the unit of the context window** ([Chapter 3](03-the-context-window-as-a-product-constraint.md)). "128k context" means 128,000 tokens total, split between input and output.
-3. **Tokens are the unit of latency.** Output latency is roughly linear in output tokens generated — a 500-token response takes about 5× the generation time of a 100-token response, holding the model constant.<!-- needs-research: confirm this rule of thumb holds across current frontier models at typical production throughput -->
+3. **Tokens are the unit of latency.** Output latency is roughly linear in output tokens generated — a 500-token response takes about 5× the generation time of a 100-token response, holding the model and load constant. Speculative decoding and batch-size effects mean the effective tokens-per-second is no longer a single constant, but the per-request shape is still broadly linear.
 
 A PM who thinks in characters instead of tokens will under-budget cost, misread the context window, and be surprised by streaming latency. Think in tokens.
 
@@ -67,7 +67,7 @@ Modern chat APIs separate the prompt into **roles**, each with a specific produc
 
 The important product distinction is **system** vs. **user**. The system prompt is the contract the model reads first — the persona, the guardrails, the output format. The user message is the per-turn input. When a feature behaves badly, the fix is usually in the system prompt, not in the user message. When a feature is unsafe (prompt-injectable, over-helpful on a disallowed task), the vulnerability is usually in the boundary between the two — the system says one thing and the user tells the model to ignore it. More on this in [Chapter 4](04-the-prompt-engineering-surface.md).
 
-Some APIs collapse the roles into a single string; most current frontier APIs keep them separate. The distinction is load-bearing.<!-- needs-research: confirm which current provider APIs still use a merged-prompt shape (e.g., some open-source serving stacks) -->
+Some APIs collapse the roles into a single string — notably the legacy single-string completion endpoints on open-source serving stacks like [vLLM's `/v1/completions`](https://docs.vllm.ai/en/latest/), [llama.cpp's `/completion`](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md), and [Ollama's `/api/generate`](https://docs.ollama.com/api/generate). Most current frontier APIs (Messages / Chat Completions / `generateContent`) keep the roles separate. The distinction is load-bearing.
 
 ## Max tokens, stop sequences, and streaming
 
@@ -83,7 +83,7 @@ Two near-identical calls to the same model with the same prompt will often retur
 
 - `temperature: 0.0` approaches deterministic sampling — same prompt usually returns the same output. Good for extraction, structured outputs, and anything you want to QA.
 - `temperature: 1.0` introduces more variation — better for creative outputs, drafts, suggestion lists.
-- Even at temperature 0, outputs are **not** guaranteed identical — floating-point non-determinism in inference infrastructure means two calls can diverge.<!-- needs-research: confirm whether current frontier providers offer a "deterministic mode" or "seed" parameter; OpenAI has `seed`, Anthropic's API behaviour differs — check current docs -->
+- Even at temperature 0, outputs are **not** guaranteed identical — floating-point non-determinism in inference infrastructure means two calls can diverge. OpenAI's Chat Completions exposes a best-effort [`seed` parameter](https://platform.openai.com/docs/api-reference/chat/create) and Google Gemini's `GenerationConfig` has a [`seed` field](https://ai.google.dev/api/generate-content); Anthropic's Messages API does not expose a seed and makes no reproducibility guarantee. Even with a seed, providers label the behaviour "best-effort," not guaranteed.
 
 Product consequences:
 
@@ -99,7 +99,7 @@ The model name you pass in the API call — `claude-opus-4-7`, `gpt-5`, `gemini-
 - **Latest alias.** A rolling pointer (`claude-opus-latest`, `gpt-4-turbo`) that the provider upgrades under you. Convenient; bites you when the upgrade changes behaviour you were depending on.
 - **Deprecation windows.** Old pinned versions get a sunset date. If your feature is pinned to a version the provider is retiring, you have a migration window — often weeks to months.
 
-The PM-relevant choice is **pinned version for anything with evals and a release gate, latest alias for exploratory features.** The "silent model regression" chapter in mod-002 is specifically about the pattern where a latest alias moved under you and your eval scores drifted.<!-- needs-research: confirm current deprecation policies for Anthropic, OpenAI, and Google — these change -->
+The PM-relevant choice is **pinned version for anything with evals and a release gate, latest alias for exploratory features.** The "silent model regression" chapter in mod-002 is specifically about the pattern where a latest alias moved under you and your eval scores drifted. Each provider publishes a lifecycle policy worth knowing: [Anthropic model deprecations](https://docs.anthropic.com/en/docs/resources/model-deprecations), [OpenAI deprecations](https://platform.openai.com/docs/deprecations), [Google Vertex AI model versions](https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions).
 
 ## What this chapter does not cover
 

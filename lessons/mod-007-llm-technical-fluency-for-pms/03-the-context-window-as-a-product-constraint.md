@@ -12,7 +12,7 @@ The context window is the one spec number on an LLM that reads most like a hardw
 
 The **context window** is the maximum number of tokens a single model call can process — input tokens (your prompt, including system + user + any history + any tool-call results + any pasted documents) plus output tokens (what the model generates) combined.
 
-Current frontier models offer context windows from roughly 128k tokens on the small end to 1M–2M tokens at the high end, with new sizes shipping regularly.<!-- needs-research: confirm current context-window sizes for the Claude, GPT, and Gemini families at time of writing — these change several times a year -->
+Current frontier models offer context windows from roughly 200k tokens on the small end (e.g., [Claude Haiku 4.5](https://platform.claude.com/docs/en/about-claude/models/overview)) to 1M+ tokens at the high end ([Gemini 3 Pro](https://ai.google.dev/gemini-api/docs/models), current flagship Claude and GPT variants), with new sizes shipping regularly. Numbers drift quarterly; always check the provider's current model page.
 
 For rough intuition:
 
@@ -28,18 +28,18 @@ Three costs scale with the amount of context you put in the window:
 
 ### 1. Dollars
 
-Input tokens are billed. A long prompt costs more per call than a short one. At current frontier pricing, a 100k-token input prompt is roughly two orders of magnitude more expensive than a 1k-token prompt — same call, same output, 100× the input cost.<!-- needs-research: confirm current per-million-input-token pricing for Claude, GPT, and Gemini; include that input is typically ~4–5× cheaper than output, which affects the trade-off calculus -->
+Input tokens are billed. A long prompt costs more per call than a short one. At current frontier pricing, a 100k-token input prompt is roughly two orders of magnitude more expensive than a 1k-token prompt — same call, same output, 100× the input cost. Output tokens are more expensive than input tokens — typically around 5× on Anthropic ([Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)) and up to 8× on OpenAI ([OpenAI pricing](https://developers.openai.com/api/docs/pricing)) — so a feature that produces long outputs costs much more per call than one producing short outputs on the same input.
 
 Two offsets exist:
 
-- **Prompt caching.** Providers increasingly offer a mechanism to cache a prompt prefix on their side for subsequent calls. The cached portion is billed at a much lower rate (often 10–25% of the normal input rate), making repeated-system-prompt features much cheaper.<!-- needs-research: confirm current prompt-caching pricing and cache TTLs for Anthropic, OpenAI, and Google -->
-- **Batch APIs.** Submitting many prompts at once (not latency-sensitive) is often discounted by 50%.<!-- needs-research: confirm current batch-API discount rates -->
+- **Prompt caching.** Providers offer a mechanism to cache a prompt prefix on their side for subsequent calls. The cached portion is billed at a steep discount — [Anthropic](https://platform.claude.com/docs/en/about-claude/pricing) prices cache reads at around 10% of the base input rate (with 5-minute or 1-hour TTL options), [OpenAI](https://developers.openai.com/api/docs/pricing) and [Google Gemini](https://aistudio.google.com/docs/pricing) apply automatic cache discounts in the 50–95% range — making repeated-system-prompt features much cheaper.
+- **Batch APIs.** Submitting many prompts at once (not latency-sensitive) is discounted by 50% across Anthropic ([Message Batches](https://platform.claude.com/docs/en/about-claude/pricing)), OpenAI ([Batch API](https://developers.openai.com/api/docs/pricing)), and Google Gemini ([Batch mode](https://aistudio.google.com/docs/pricing)).
 
 For a product-level view: **a big system prompt or pasted document that is reused across many calls is usually cheap-enough with caching**. A long user-specific context that is new every call is not.
 
 ### 2. Latency
 
-Longer input prompts take longer to process before the first output token arrives. This is the **time-to-first-token** (TTFT), and it scales roughly linearly with input length for most serving stacks.<!-- needs-research: confirm whether current serving stacks still exhibit roughly-linear TTFT in input length; prefill-side optimisations are an active area -->
+Longer input prompts take longer to process before the first output token arrives. This is the **time-to-first-token** (TTFT), and it scales roughly linearly with input length for most serving stacks; prefill-side optimisations (chunked prefill, disaggregated prefill/decode) have flattened the slope and improved tail latency, but attention compute still dominates TTFT at long context.
 
 Output latency depends on the number of output tokens and the model's throughput, usually measured in **tokens per second** (TPS). A long output takes a long time even on a short input.
 
@@ -78,19 +78,19 @@ A PM has to know three documented ways large-context inputs degrade quality:
 
 ### Lost-in-the-middle
 
-The seminal study — Liu et al., *"Lost in the Middle: How Language Models Use Long Contexts"* (TACL 2024) — showed that retrieval-augmented QA accuracy was significantly lower when the answer-bearing document was placed in the middle of the context compared to the beginning or the end. The pattern is a U-shaped attention curve: the model attends well to what it saw first and last, less well to what is in the middle.<!-- needs-research: confirm Liu et al. 2024 TACL publication and that the finding has been replicated on newer frontier models -->
+The seminal study — [Liu et al., *"Lost in the Middle: How Language Models Use Long Contexts"*, TACL vol. 12, 2024](https://aclanthology.org/2024.tacl-1.9/) — showed that retrieval-augmented QA accuracy was significantly lower when the answer-bearing document was placed in the middle of the context compared to the beginning or the end. The pattern is a U-shaped attention curve: the model attends well to what it saw first and last, less well to what is in the middle. The effect has been replicated on newer frontier models in follow-up long-context benchmarks such as [HELMET (Yen et al., ICLR 2025)](https://arxiv.org/abs/2410.02694).
 
 Product consequence: **where you put important information in a long prompt matters.** The brief, the user's question, and the output format spec should bracket the long document (at the start or at the end), not be buried inside it.
 
 ### Instruction forgetting
 
-On very long inputs, the model can "forget" instructions given early in the prompt — especially when a lot of distracting content has been added in between. The model's behaviour drifts toward responding to the most recent content rather than following the original system instructions.<!-- needs-research: find a canonical citation for instruction forgetting on long contexts beyond the lost-in-the-middle finding — this is widely observed anecdotally and in some needle-in-a-haystack extensions, but the primary literature citation is less clean -->
+On very long inputs, the model can "forget" instructions given early in the prompt — especially when a lot of distracting content has been added in between. The model's behaviour drifts toward responding to the most recent content rather than following the original system instructions. [Levy, Jacoby, and Goldberg, *"Same Task, More Tokens: the Impact of Input Length on the Reasoning Performance of Large Language Models"*, ACL 2024](https://aclanthology.org/2024.acl-long.818/) documents the broader reasoning degradation (reasoning accuracy dropping from 0.92 to 0.68 by only ~3,000 tokens, with instruction-following breakdowns a named failure mode) that this maps to.
 
 Mitigation at the product level: restate critical constraints near the end of the prompt, or use a structured output format the model has to fill in (which pins the task shape).
 
 ### Needle-in-a-haystack ≠ reasoning-in-a-haystack
 
-Model providers often publish "needle in a haystack" benchmarks that show near-perfect retrieval of a single fact from a long input. **A good NIAH score does not mean the model reasons well across the full input.** Multi-document synthesis, cross-reference, and consistency-checking across a full 1M-token prompt are measurably weaker than NIAH suggests.<!-- needs-research: find a current primary source on this gap — RULER (Hsieh et al. 2024) and similar benchmarks are relevant, confirm publication details -->
+Model providers often publish "needle in a haystack" benchmarks that show near-perfect retrieval of a single fact from a long input. **A good NIAH score does not mean the model reasons well across the full input.** Multi-document synthesis, cross-reference, and consistency-checking across a full 1M-token prompt are measurably weaker than NIAH suggests — [Hsieh et al., *"RULER: What's the Real Context Size of Your Long-Context Language Models?"*, COLM 2024](https://arxiv.org/abs/2404.06654) is the canonical source showing that models with near-perfect NIAH scores collapse on multi-hop tracing, aggregation, and multi-key retrieval tasks, so the "effective" context is far shorter than the advertised window once reasoning is required.
 
 Product consequence: if the feature is "find the one line that says X in this document," long context works well. If the feature is "read these 200 documents and find the pattern across them," long context alone is riskier than you think.
 
