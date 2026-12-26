@@ -16,7 +16,7 @@ The vocabulary level aims for recognition, not production. You should be able to
 
 ## NIST AI RMF 1.0 (AI 100-1) — the four functions
 
-The **NIST AI Risk Management Framework 1.0** (document ID NIST AI 100-1) was published in January 2023 by the U.S. National Institute of Standards and Technology. It is voluntary, framework-level guidance for managing AI risk across the lifecycle.<!-- needs-research: confirm publication date and document ID NIST AI 100-1 against the current NIST AI RMF resource page --> The organizing concept is four **functions** that span the lifecycle. Memorize the names and roughly what each covers:
+The **NIST AI Risk Management Framework 1.0** (document ID [NIST AI 100-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)) was published on 26 January 2023 by the U.S. National Institute of Standards and Technology. It is voluntary, framework-level guidance for managing AI risk across the lifecycle. The organizing concept is four **functions** that span the lifecycle. Memorize the names and roughly what each covers:
 
 ### Govern
 
@@ -46,7 +46,7 @@ A rough product-PM-friendly way to remember the four: **Govern = who's accountab
 
 ## NIST GenAI Profile (AI 600-1)
 
-NIST published the **Generative AI Profile** of the AI RMF (document ID NIST AI 600-1) in July 2024.<!-- needs-research: confirm NIST AI 600-1 document ID and publication date on the NIST AI RMF page --> The profile layers GenAI-specific risks on top of the four functions. The risk categories are the part worth memorizing — they are the clauses that show up in deals:
+NIST published the **Generative AI Profile** of the AI RMF (document ID [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)) on 26 July 2024. The profile layers GenAI-specific risks on top of the four functions. The risk categories are the part worth memorizing — they are the clauses that show up in deals:
 
 - **Confabulation / hallucination** — the model generates plausible content that is false.
 - **Dangerous or violent content** — the model produces content that could facilitate harm.
@@ -60,47 +60,47 @@ NIST published the **Generative AI Profile** of the AI RMF (document ID NIST AI 
 - **Value chain and component integration** — risks introduced by third-party models, APIs, data.
 - **CBRN (chemical / biological / radiological / nuclear)** — a flagged high-consequence category.
 
-The exact list and names evolve across revisions; the categories to be comfortable naming are **confabulation, bias, data privacy, information security, and value-chain / third-party-model risk** — those are the ones that recur in B2B AI product reviews.<!-- needs-research: confirm the current AI 600-1 risk category list against the latest NIST publication; the above draws on the released revision but names are subject to revision -->
+The published profile also includes **environmental impacts** as a named category. Names and framing can shift across revisions; the categories to be comfortable naming are **confabulation, bias, data privacy, information security, and value-chain / third-party-model risk** — those are the ones that recur in B2B AI product reviews. (Full list: [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf).)
 
 **PM touchpoint.** When a procurement questionnaire says "describe your controls against confabulation," you are being asked to describe your evals, your disclosure, and your human-review surface. All three live in this module.
 
 ## EU AI Act — the Articles PMs meet
 
-The **EU AI Act** (Regulation (EU) 2024/1689) is a risk-based regulatory framework that entered into force on 1 August 2024, with staged application dates running through 2026–2027.<!-- needs-research: confirm EU AI Act regulation number, entry-into-force date, and staged application dates against the Official Journal of the European Union --> Full interpretation is the job of legal and governance partners. The Articles PMs are most often asked about in review calls:
+The **EU AI Act** ([Regulation (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R1689)) is a risk-based regulatory framework, published in the Official Journal on 12 July 2024 and in force since 1 August 2024, with staged application dates running from 2 February 2025 through 2 August 2027. Full interpretation is the job of legal and governance partners. The Articles PMs are most often asked about in review calls:
 
 ### Article 4 — AI literacy
 
-Providers and deployers of AI systems must ensure a sufficient level of AI literacy for staff and users involved in operation of the systems.<!-- needs-research: confirm Article 4 wording and scope from the Official Journal text -->
+Providers and deployers must take measures to ensure, to their best extent, a sufficient level of AI literacy for staff and other persons involved in the operation and use of their AI systems — accounting for technical knowledge, experience, and the context of use ([Article 4](https://artificialintelligenceact.eu/article/4/)).
 
 **PM touchpoint.** Training requirements for internal staff using the AI system, and sometimes user-facing material for external users. "Do your staff receive AI literacy training?" is a question you may have to answer.
 
 ### Article 9 — Risk management system
 
-Providers of high-risk AI systems must establish, implement, document, and maintain a risk management system that runs across the lifecycle.<!-- needs-research: confirm Article 9 wording and the lifecycle scope -->
+Providers of high-risk AI systems must establish, implement, document, and maintain a risk management system — a continuous, iterative process planned and run throughout the entire lifecycle of the system, with systematic review and updating ([Article 9](https://artificialintelligenceact.eu/article/9/)).
 
 **PM touchpoint.** The high-risk categorization is determined elsewhere in the Act (Annex III and related Articles) — know whether your feature is high-risk, and if yes, the risk management system is a binding obligation. Route the categorization question to legal; you brief with the product context.
 
 ### Article 10 — Data and data governance
 
-Training, validation, and test datasets used for high-risk systems must meet quality and governance criteria — relevance, representativeness, minimization of bias, documentation of provenance.<!-- needs-research: confirm Article 10 data-governance criteria wording -->
+Training, validation, and testing datasets used for high-risk systems must be subject to data governance and management practices appropriate to the intended purpose — including relevance, sufficient representativeness, being free of errors to the extent possible, and examination for biases likely to affect health, safety, or fundamental rights ([Article 10](https://artificialintelligenceact.eu/article/10/)).
 
 **PM touchpoint.** When a procurement questionnaire asks about "training data provenance and quality controls," the questioner has probably read Article 10. You should be able to say where your data comes from, what governance applies, and (importantly) which parts you do not know.
 
 ### Article 14 — Human oversight
 
-High-risk AI systems must be designed and developed so that they can be effectively overseen by natural persons during their period of use.<!-- needs-research: confirm Article 14 "effectively overseen" framing and the list of required oversight measures -->
+High-risk AI systems must be designed and developed, including with appropriate human-machine interface tools, so that they can be effectively overseen by natural persons during the period in which they are in use — with oversight measures commensurate with the risks, autonomy, and context of use ([Article 14](https://artificialintelligenceact.eu/article/14/)).
 
 **PM touchpoint.** This Article is directly in your lane. Human oversight = human review surface = the HITL design from [mod-006](../mod-006-agent-design-autonomy-hitl-escalation/README.md) and [Chapter 5](05-opt-out-and-human-review-as-responsible-ai-primitives.md) of this module. When a reviewer asks "how is human oversight implemented?" you can answer directly.
 
 ### Article 15 — Accuracy, robustness, cybersecurity
 
-High-risk AI systems must achieve appropriate levels of accuracy, robustness, and cybersecurity throughout their lifecycle.<!-- needs-research: confirm Article 15 wording on accuracy/robustness/cybersecurity requirements -->
+High-risk AI systems must be designed and developed to achieve an appropriate level of accuracy, robustness, and cybersecurity, and to perform consistently in those respects throughout their lifecycle ([Article 15](https://artificialintelligenceact.eu/article/15/)).
 
 **PM touchpoint.** Your eval strategy (from [mod-002](../mod-002-team-scale-evaluation-of-ai-features/README.md)) and your monitoring plan (from [mod-006, Chapter 8](../mod-006-agent-design-autonomy-hitl-escalation/08-agent-triggered-escalation-and-audit-trails.md)) are the evidence that this is being met. State both in the PRD at launch.
 
 ### Article 50 — Transparency obligations for certain AI systems
 
-Specific transparency obligations for deployers and users of AI systems that interact with natural persons, generate synthetic content, perform emotion recognition or biometric categorization, or create deep fakes.<!-- needs-research: confirm Article 50 covers deployment-side disclosures including deep fakes, synthetic media, and conversational AI, under the final Official Journal text -->
+Specific transparency obligations for providers and deployers of AI systems that interact with natural persons, generate synthetic audio, image, video, or text content, perform emotion recognition or biometric categorization, or produce deep fakes — including that disclosures be made in a clear and distinguishable manner at the latest at the time of first interaction or exposure ([Article 50](https://artificialintelligenceact.eu/article/50/)).
 
 **PM touchpoint.** This is the EU-law version of [Chapter 4](04-ai-disclosure-at-the-product-surface.md): when a user interacts with an AI system, that should be made known. For products in the EU, your disclosure copy may be meeting an obligation here, not just a norm.
 
@@ -110,23 +110,23 @@ It is not the complete list of AI Act articles a PM might ever meet. It is the s
 
 ## ISO/IEC 42001 — the vocabulary
 
-**ISO/IEC 42001:2023** is the international management-system standard for AI. It defines requirements for establishing, implementing, maintaining, and continually improving an AI management system within an organization.<!-- needs-research: confirm ISO/IEC 42001 was published in 2023 and the AI management system scope, from the ISO standards catalog -->
+**ISO/IEC 42001:2023** — published 18 December 2023 — is the international management-system standard for AI. It defines requirements for establishing, implementing, maintaining, and continually improving an AI management system (AIMS) within an organization ([ISO catalogue](https://www.iso.org/standard/81230.html)).
 
 For the PM, the relevant vocabulary points:
 
 - **AIMS — AI management system.** The 42001 equivalent of an ISMS (information security management system) under 27001. A certifiable system, not a document.
-- **Clause structure.** 42001 follows the standard Annex SL high-level structure — context, leadership, planning, support, operation, performance evaluation, improvement. If someone cites "42001 clause 6 — planning" in a review, they are talking about how AI objectives and risk treatment are planned.<!-- needs-research: confirm clause numbering follows Annex SL structure in ISO/IEC 42001 and that clause 6 is the planning clause -->
+- **Clause structure.** 42001 follows the standard Annex SL high-level structure — context, leadership, planning, support, operation, performance evaluation, improvement. If someone cites "42001 clause 6 — planning" in a review, they are talking about how AI objectives, risk assessment, risk treatment, and AI system impact assessments are planned.
 - **Relationship to NIST AI RMF.** They are complementary, not duplicative. 42001 is "what the organization does to manage AI"; NIST AI RMF is "how specific risks are managed across the lifecycle." A mature organization can align to both.
 
 **PM touchpoint.** You will not be writing the AIMS. You will be the product input to it, and you may be the person who files the evidence that your feature complies with specific clauses. Know the vocabulary; route the architecture to the `senior-ai-governance-architect`.
 
 ## Other names worth recognizing
 
-- **OECD AI Principles (2019, updated 2024).** The policy-level framing that many national frameworks built on.<!-- needs-research: confirm OECD AI Principles were adopted in 2019 and revised in 2024 -->
-- **U.S. Executive Order on AI.** The U.S. federal posture has been expressed through a sequence of executive orders; the operative one at any given moment has recognition value. (This module does not fix a specific EO because they change.)<!-- needs-research: clarify whether this module should name a specific EO or stay general given political change-over -->
-- **UK AI regulatory principles.** A principles-based, regulator-led approach rather than a single statute.<!-- needs-research: confirm current UK AI regulatory approach as of this module's authorship -->
-- **GDPR.** Not AI-specific, but the automated-decision-making and profiling provisions (Articles 21 and 22) frequently come up in AI product reviews.<!-- needs-research: confirm GDPR Articles 21–22 on objection to processing and automated decision-making -->
-- **State-level U.S. AI laws.** Colorado, New York City, and others have passed AI-specific requirements, often around hiring and consumer-facing decisions. These change often; recognize them by name when they appear.<!-- needs-research: confirm Colorado AI Act 2024 and NYC Local Law 144 on automated employment decision tools -->
+- **OECD AI Principles.** Adopted 22 May 2019 and revised 3 May 2024 — the policy-level framing many national frameworks built on ([OECD](https://oecd.ai/en/ai-principles)).
+- **U.S. Executive Order on AI.** The U.S. federal posture has been expressed through a sequence of executive orders, and the operative one has changed across administrations (e.g., EO 14110 in 2023 was revoked by EO 14179 in January 2025). The current operative EO at any given moment has recognition value; confirm the active order before citing one in writing.
+- **UK AI regulatory principles.** A principles-based, regulator-led approach rather than a single statute, set out in the March 2023 white paper *A pro-innovation approach to AI regulation* (five cross-sectoral principles: safety, transparency, fairness, accountability, contestability — delegated to existing sector regulators).
+- **GDPR.** Not AI-specific, but Article 21 (right to object to processing, including profiling) and Article 22 (right not to be subject to a decision based *solely* on automated processing — including profiling — that produces legal or similarly significant effects) frequently come up in AI product reviews.
+- **State- and city-level U.S. AI laws.** The Colorado AI Act (SB 24-205, signed May 2024, in effect from February 2026) addresses high-risk AI systems and consumer protections against algorithmic discrimination. NYC Local Law 144 (in effect since 2023) requires bias audits and candidate notice for automated employment decision tools. Others are moving; recognize them by name when they appear.
 
 The vocabulary bar for these is lower than for the three above: recognize them, know they exist, and route interpretation to legal.
 

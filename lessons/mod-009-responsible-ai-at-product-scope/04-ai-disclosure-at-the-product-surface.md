@@ -124,7 +124,7 @@ Two calibration failures worth watching:
 
 ## Internationalization and localization
 
-If your product operates in the EU, the disclosure is meeting an obligation under [Article 50](03-governance-frameworks-at-a-vocabulary-level.md#article-50--transparency-obligations-for-certain-ai-systems) of the EU AI Act, not just a norm. For products in multiple regulatory regimes, the per-regime requirements may differ — localize the disclosure substance, not just the string.<!-- needs-research: confirm whether Article 50 explicitly requires disclosure in the language of the user and the practical compliance pattern -->
+If your product operates in the EU, the disclosure is meeting an obligation under [Article 50](03-governance-frameworks-at-a-vocabulary-level.md#article-50--transparency-obligations-for-certain-ai-systems) of the EU AI Act, not just a norm. Article 50(5) requires disclosures to be made in a "clear and distinguishable manner" at the latest at first interaction or exposure, and to conform to applicable accessibility requirements — which in practice means the substance has to land for the user, not just the string. For products in multiple regulatory regimes, localize the disclosure substance, not just the translation.
 
 ## Putting it together with Chapter 2
 

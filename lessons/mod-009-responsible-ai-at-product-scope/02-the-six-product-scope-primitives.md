@@ -8,7 +8,7 @@ The six are: **fairness**, **transparency**, **privacy**, **bias detection**, **
 
 ## 1. Fairness
 
-**Definition.** The property that a model's behaviour does not systematically advantage or disadvantage a group defined by a protected or sensitive attribute, on the dimensions the product cares about. Many formal definitions exist (demographic parity, equalized odds, calibration across groups); they disagree in important ways, and it is almost never the PM's job to pick between them unilaterally.<!-- needs-research: cite the canonical survey distinguishing demographic parity, equalized odds, and calibration — likely Barocas, Hardt, Narayanan "Fairness and Machine Learning" -->
+**Definition.** The property that a model's behaviour does not systematically advantage or disadvantage a group defined by a protected or sensitive attribute, on the dimensions the product cares about. Many formal definitions exist (demographic parity, equalized odds, calibration across groups); they disagree in important ways — a provable incompatibility — and it is almost never the PM's job to pick between them unilaterally. (For the canonical treatment, see Barocas, Hardt, and Narayanan, *Fairness and Machine Learning: Limitations and Opportunities*, [fairmlbook.org](https://fairmlbook.org/).)
 
 **Product-scope manifestation.**
 
@@ -100,7 +100,7 @@ Module 06 covers the agent-runtime side of this at [Chapter 8](../mod-006-agent-
 
 **Worked example — PM altitude.** A loan-eligibility feature in a fintech product. Explainability spec:
 
-- User-facing: plain-language reason-codes, mapped from the model's feature-importance output by the risk team, surfaced in-app and in the adverse-action letter.<!-- needs-research: confirm US fintech "adverse action notice" requirement under ECOA Regulation B §1002.9 and whether the AI-PM module should reference it by name -->
+- User-facing: plain-language reason-codes, mapped from the model's feature-importance output by the risk team, surfaced in-app and in the adverse-action notice. (In the US, ECOA Regulation B, [12 CFR §1002.9](https://www.consumerfinance.gov/rules-policy/regulations/1002/9/), requires a creditor to state specific principal reasons for an adverse action, within 30 days — vague terms like "internal standards" do not satisfy the rule.)
 - Reviewer-facing: the top-k features with weights, the comparable-decision history.
 - Auditor-facing: the full inference record with model version and policy context, pulled from the audit trail.
 

@@ -2,13 +2,13 @@
 
 > **Chapter 6 of 8 · Module 09: Responsible AI at Product Scope**
 
-The chapters so far developed the responsible-AI primitives, framework vocabulary, and user-facing surfaces at a baseline every AI PM should run. This chapter names what shifts when the product serves a **regulated domain** — fintech, healthcare, higher education, employment, housing, government — where "being wrong has massive consequences" (as the Wisdom AI-PM posting puts it).<!-- needs-research: confirm Wisdom post-05 phrasing on regulated-space experience as a bonus qualification --> The shifts are not always subtle; most are structural. The PM who assumes "we'll figure out the compliance later" in these domains is wrong twice — once about the timeline and once about the fix cost.
+The chapters so far developed the responsible-AI primitives, framework vocabulary, and user-facing surfaces at a baseline every AI PM should run. This chapter names what shifts when the product serves a **regulated domain** — fintech, healthcare, higher education, employment, housing, government — where being wrong carries massive, often legally cognizable consequences for the person on the other end, and where AI-PM job postings commonly treat prior experience as a bonus qualification. The shifts are not always subtle; most are structural. The PM who assumes "we'll figure out the compliance later" in these domains is wrong twice — once about the timeline and once about the fix cost.
 
 ## What "regulated domain" means for a PM
 
 Three features define a regulated domain for responsible-AI purposes:
 
-- **A specific statute or regulator can sanction the product**, directly or through an operator. Not "we care about ethics" — "the Consumer Financial Protection Bureau, the Office for Civil Rights, the EEOC, the Department of Education, the state insurance commissioner, or the EU can fine us."<!-- needs-research: confirm the specific US and EU regulators named here cover the domains cited; this list is illustrative not exhaustive -->
+- **A specific statute or regulator can sanction the product**, directly or through an operator. Not "we care about ethics" — e.g., "the Consumer Financial Protection Bureau (fintech), the HHS Office for Civil Rights (healthcare), the EEOC (employment), the Department of Education, the state insurance commissioner, or an EU national authority under the AI Act can fine us." The exact list depends on the domain and jurisdiction; the point is that a named enforcer exists.
 - **The failure cost lands on a protected class, an individual's livelihood, or a bodily/legal interest**, not on the company's reputation alone. The customer whose loan is wrongly denied, the student whose essay is wrongly flagged, the patient whose prescription is wrongly adjusted.
 - **There is a pre-existing body of law and expectation about human oversight** that predates the AI feature. AI has not created a new regulatory regime in these domains; it has entered one.
 
