@@ -48,7 +48,7 @@ Three product-relevant facts:
 2. **The tool list is a capability contract.** The brief's slot 3 ([mod-003 Chapter 2](../mod-003-prds-and-briefs-as-agent-context/02-the-five-slots-of-an-agent-ready-brief.md), [mod-006 Chapter 5](../mod-006-agent-design-autonomy-hitl-escalation/05-the-five-slot-agent-spec.md)) is literally the tool list.
 3. **Tool calling is just a structured output format.** Underneath, it's the model emitting structured JSON. Which means it inherits the reliability characteristics of structured outputs — much more reliable than "ask the model nicely to produce JSON in free text," but still fallible on edge cases. Evals cover the gap.
 
-All current frontier providers — Anthropic, OpenAI, Google — support tool / function calling with roughly compatible semantics.<!-- needs-research: confirm current API names and semantic differences across providers; Anthropic uses "tools"/"tool_use", OpenAI uses "tools"/"function" naming — these have moved around -->
+All current frontier providers — Anthropic, OpenAI, Google — support tool / function calling with roughly compatible JSON-Schema semantics. Field names and envelope shapes differ (Anthropic uses `tools` with `tool_use` / `tool_result` blocks and an `input_schema`; OpenAI uses `tools` with `tool_calls` and a `parameters` schema; Google Gemini uses `tools` with `functionCall` / `functionResponse` parts), but a tool declared for one provider is straightforward to port to another.
 
 ### Layer 2 — Agents
 
@@ -62,7 +62,7 @@ An **agent** is an application that chains tool calls across multiple turns towa
 5. Repeat until the model decides it's done, or a stop condition fires.
 ```
 
-That's it. An agent is not a new kind of model; it is a **loop pattern** around a model that supports tool calling. Agent frameworks — LangChain, LlamaIndex, CrewAI, Autogen, the Claude / OpenAI SDK's agentic abstractions, the Vercel AI SDK, OpenAI's Agents SDK — are different ways of writing that loop with varying degrees of built-in machinery (planning primitives, state management, multi-agent orchestration, observability).<!-- needs-research: confirm current status and feature differentiation of the major agent frameworks; this space moves quarterly -->
+That's it. An agent is not a new kind of model; it is a **loop pattern** around a model that supports tool calling. A crowded set of agent frameworks — LangChain / LangGraph, LlamaIndex Workflows, CrewAI, Microsoft Agent Framework (the successor to AutoGen, which entered maintenance mode in late 2025), the Vercel AI SDK, OpenAI's Agents SDK, and the provider SDKs' own agentic primitives — are different ways of writing that loop with varying degrees of built-in machinery (planning primitives, state management, multi-agent orchestration, observability). The lineup shifts every few months.
 
 Three product-relevant facts:
 
@@ -74,7 +74,7 @@ Agent *design* — autonomy tiers, escalation, review surface — is [mod-006](.
 
 ### Layer 3 — MCP (Model Context Protocol)
 
-**MCP** is a protocol — an open standard — for how an AI application discovers and connects to tools, resources, and prompt templates provided by external servers. Anthropic released MCP in November 2024 and the specification is maintained at [modelcontextprotocol.io](https://modelcontextprotocol.io).<!-- needs-research: confirm the November 2024 release date and current spec status -->
+**MCP** is a protocol — an open standard — for how an AI application discovers and connects to tools, resources, and prompt templates provided by external servers. Anthropic [announced MCP on 25 November 2024](https://www.anthropic.com/news/model-context-protocol) and the specification is maintained at [modelcontextprotocol.io](https://modelcontextprotocol.io); stewardship of the protocol moved to the Linux Foundation in late 2025.
 
 Before MCP, every agent framework defined tools differently. Each team wrote its own wrappers around GitHub, Slack, Postgres, Linear, the filesystem. MCP standardises the surface. An **MCP server** exposes a set of tools (and optionally resources and prompts); an **MCP client** — an agent application, an IDE, a chat UI — can connect to any MCP server and discover what it offers, with standardised schemas.
 
@@ -84,7 +84,7 @@ Three product-relevant facts:
 2. **The MCP tool list is the capability contract.** This is the same observation as under tool calling — the agent's capabilities are the configured MCP servers' exposed tools. The spec's slot 3 points at MCP tool names; the engineering layer configures which MCP servers the runtime connects to. See [mod-003 Chapter 8](../mod-003-prds-and-briefs-as-agent-context/08-mcp-and-the-context-interface.md) for the briefing-side treatment.
 3. **MCP is not a security boundary by itself.** Giving the agent access to an MCP server that exposes a dangerous tool is dangerous. The brief says *"the agent must not call `account.suspend`,"* and the engineering layer enforces that — typically by not configuring the server, by using credentials that can't call the tool, or by a runtime-level deny-list. The brief's deny-list and the runtime configuration should match.
 
-MCP is the current dominant standard in this space at the time of writing. Alternatives and predecessors — provider-native function calling (Anthropic's native tool use, OpenAI's native functions, Google's), OpenAPI-based tool registries, bespoke JSON schemas — still exist and get used.<!-- needs-research: confirm MCP's current adoption status among frontier providers and tooling vendors; this is actively evolving -->
+MCP is the dominant tool-exposure standard at the time of writing: OpenAI adopted it across its API and ChatGPT surface in 2025, Google shipped it in the Gemini API and Vertex AI in 2026, and governance of the protocol now sits with the Linux Foundation. Alternatives and predecessors — provider-native function calling (Anthropic's native tool use, OpenAI's native functions, Google's), OpenAPI-based tool registries, bespoke JSON schemas — still exist and get used.
 
 ## The PM-relevant mental model
 
@@ -119,9 +119,9 @@ These questions are a subset of the three trade-off questions in [Chapter 9](09-
 
 ## What this chapter does not cover
 
-- **Writing an MCP server.** Transport, auth, schemas, lifecycle. `applied-ai-engineer`.<!-- needs-research: confirm the `applied-ai-engineer` track has chapters on this -->
+- **Writing an MCP server.** Transport, auth, schemas, lifecycle. [`applied-ai-engineer`](https://github.com/ai-engineering-curriculum/applied-ai-engineer-learning), whose tool-calling-and-orchestration modules cover MCP server implementation.
 - **Agent-framework selection.** LangChain vs. CrewAI vs. Autogen vs. OpenAI's Agents SDK vs. rolling-your-own. Engineering decision; the right answer changes quarterly.
-- **Multi-agent orchestration.** Agents that spawn sub-agents. Early-stage pattern; mod-006 covers the product framing, implementation lives in `agentic-ai-engineer`.<!-- needs-research: confirm the `agentic-ai-engineer` track exists and covers multi-agent orchestration -->
+- **Multi-agent orchestration.** Agents that spawn sub-agents. Early-stage pattern; mod-006 covers the product framing, implementation lives in [`agentic-ai-engineer`](https://github.com/ai-engineering-curriculum/agentic-ai-engineer-learning), whose scope explicitly includes multi-agent orchestration.
 - **Prompt injection via tools.** A tool that returns attacker-controlled content can inject prompt instructions into the agent's next generation. [Mod-009](../mod-009-responsible-ai-at-product-scope/README.md) covers the product-level response; the technical defences live in `applied-ai-engineer`.
 
 ## Summary

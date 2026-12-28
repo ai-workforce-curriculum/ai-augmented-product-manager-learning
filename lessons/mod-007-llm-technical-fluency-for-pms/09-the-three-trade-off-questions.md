@@ -28,9 +28,9 @@ A design that is cheap and fast is often less accurate. A design that is accurat
 
 What's in play:
 
-- **Model choice.** Larger frontier models are slower; smaller ones are faster. A feature that routes "easy" queries to a small model and "hard" ones to a large one is a common pattern.<!-- needs-research: this routing / cascading pattern has several names in the practitioner literature; find a canonical citation -->
+- **Model choice.** Larger frontier models are slower; smaller ones are faster. A feature that routes "easy" queries to a small model and "hard" ones to a large one is a common pattern — the research literature splits it into *model routing* (a classifier picks before inference, e.g. [RouteLLM](https://arxiv.org/abs/2406.18665)) and *cascading* (try cheap first, escalate on low confidence, e.g. [FrugalGPT](https://arxiv.org/abs/2305.05176)).
 - **Context length.** Longer input prompts have longer time-to-first-token ([Chapter 3](03-the-context-window-as-a-product-constraint.md)).
-- **Reasoning / extended thinking.** "Reasoning model" families trade latency for quality explicitly — they think longer before answering.<!-- needs-research: confirm current status of reasoning-model families (Anthropic extended thinking, OpenAI o-series, Google deep-think) -->
+- **Reasoning / extended thinking.** "Reasoning model" families — Anthropic's extended / adaptive thinking on Claude, OpenAI's o-series, and Google's Gemini Deep Think — trade latency for quality explicitly, with a controllable thinking budget per request.
 - **Agent step count.** Each tool-calling turn adds a round-trip to the budget ([Chapter 7](07-tool-calling-agents-and-mcp.md)).
 - **Retrieval latency.** RAG adds the retrieval round-trip before generation ([Chapter 5](05-embeddings-and-vector-stores.md)).
 - **Streaming.** Reduces *perceived* latency without changing *actual* latency. Good product lever.
@@ -58,7 +58,7 @@ What's in play:
 - **Model tier.** Frontier models are typically an order of magnitude more expensive per token than small ones.
 - **Agent step count.** An N-step agent is roughly N× the cost of a single-shot call.
 - **Prompt caching.** Big offset for features that reuse a stable prompt prefix.
-- **Batch APIs.** Big offset for non-latency-sensitive workloads.<!-- needs-research: confirm current batch-API discounts across providers -->
+- **Batch APIs.** Big offset for non-latency-sensitive workloads — OpenAI, Anthropic, and Google each offer a flat 50% discount on batched requests in exchange for an asynchronous (typically 24-hour) completion window.
 
 The question hides a scale conversation. An AI feature at 100 users / day is cost-irrelevant. The same feature at 100,000 users / day may fail its unit economics. Ask:
 
@@ -87,7 +87,7 @@ What's in play:
 - **Index refresh rate.** How often is new content embedded and added to the vector store? Streaming (seconds), batch (minutes to hours), scheduled (daily)?
 - **Training-data cutoff.** The base model's training cutoff is a form of staleness too — the model may contradict today's reality. RAG is one fix; this question covers both.
 - **Content-source latency.** How quickly does the source-of-truth system notify the index? A content-management system that fires a webhook on publish vs. a nightly crawl.
-- **Cache staleness.** Any cached generations (a cheaper pattern than regenerating) risk serving yesterday's answer.<!-- needs-research: production semantic-cache patterns for LLM outputs — Portkey, GPTCache, and similar tools — confirm current state -->
+- **Cache staleness.** Any cached generations (a cheaper pattern than regenerating) risk serving yesterday's answer. Production semantic-cache tooling — Portkey's gateway-level semantic cache, the open-source [GPTCache](https://github.com/zilliztech/GPTCache), Redis / RedisVL, Cloudflare's AI Gateway — makes this trade-off easy to ship and easy to forget to invalidate.
 - **Fine-tune cadence.** If the feature uses a fine-tuned model ([Chapter 6](06-the-retrieval-trilemma.md)), retraining is slow. The model sees the world through its last fine-tune.
 
 User cost of staleness depends on the feature:

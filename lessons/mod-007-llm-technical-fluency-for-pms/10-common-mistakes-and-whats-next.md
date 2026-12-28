@@ -12,7 +12,7 @@ These show up even in PMs who could pass a vocabulary quiz. Learning the terms i
 
 Budgeting prompt length, context, or cost in "words" or "pages" when every system in play speaks tokens. The resulting estimates are off by 20–50% and the surprise lands when you're over a cost ceiling you didn't know you had.
 
-**Fix.** Learn your rough token-per-page ratio for the kind of content you work with. Paste anything you plan to put in a prompt into a provider's tokenizer tool and look at the count.<!-- needs-research: confirm which providers currently offer public tokenizer tools / widgets -->
+**Fix.** Learn your rough token-per-page ratio for the kind of content you work with. Paste anything you plan to put in a prompt into a tokenizer — OpenAI publishes an interactive one at [platform.openai.com/tokenizer](https://platform.openai.com/tokenizer); Anthropic, Google, and others expose token counts via their SDK / API, with third-party widgets in between — and look at the count.
 
 ### 2. "We'll just use the big context window"
 
@@ -22,7 +22,7 @@ Assuming a 1M-token context eliminates the need for RAG. It doesn't — attentio
 
 ### 3. Fine-tuning as the default knob
 
-Reflexively proposing fine-tuning when the right answer is "RAG, or a better prompt, or both." Fine-tuning is comparatively slow (data curation, training, eval), harder to maintain (every corpus change means a retrain), and usually the wrong move for *knowledge*. It is often the right move for *behaviour* (voice, format, classification).<!-- needs-research: confirm the "fine-tune for behaviour, RAG for knowledge" split is still the practitioner default -->
+Reflexively proposing fine-tuning when the right answer is "RAG, or a better prompt, or both." Fine-tuning is comparatively slow (data curation, training, eval), harder to maintain (every corpus change means a retrain), and usually the wrong move for *knowledge*. The practitioner default, echoed by the major providers' own guidance, remains: fine-tune for *behaviour* (voice, format, classification), retrieve for *knowledge*.
 
 **Fix.** Sequence: long-context → RAG → fine-tune-for-behaviour. Only skip earlier stages when there is a specific reason.
 
@@ -88,11 +88,11 @@ Where the model runs (hosted API, self-hosted, on-device), how latency is budget
 
 ### Code / tool for AI-assisted engineering workflows
 
-How a software engineer uses AI in their own workflow — IDE copilots, code-generation, agentic coding, verification loops — is the **[`ai-assisted-software-engineer`](../../../ai-assisted-software-engineer-learning/README.md)** track at L10. The PM doesn't need the implementation but should know the role exists.<!-- needs-research: confirm the `ai-assisted-software-engineer` track level and current scope -->
+How a software engineer uses AI in their own workflow — IDE copilots, code-generation, agentic coding, verification loops — is the **[`ai-assisted-software-engineer`](../../../ai-assisted-software-engineer-learning/README.md)** peer track, scoped to "shipping software with coding agents as part of the team: decomposing work, writing specs and repository context, reviewing and testing AI-written code, and knowing when to take the keyboard back." The PM doesn't need the implementation but should know the role exists.
 
 ### Multi-agent orchestration and agent-framework selection
 
-Picking between LangChain, CrewAI, Autogen, Vercel AI SDK, OpenAI Agents SDK, Anthropic's SDK agent primitives. Running agents that spawn sub-agents. All engineering; **`agentic-ai-engineer`** when a dedicated role exists.<!-- needs-research: confirm whether `agentic-ai-engineer` exists as a role in the AI Workforce curriculum -->
+Picking between LangChain / LangGraph, CrewAI, the Microsoft Agent Framework (successor to AutoGen), Vercel AI SDK, OpenAI Agents SDK, Anthropic's SDK agent primitives. Running agents that spawn sub-agents. All engineering; the [`agentic-ai-engineer`](https://github.com/ai-engineering-curriculum/agentic-ai-engineer-learning) track in the sibling AI Engineering curriculum is the peer role.
 
 ### The evaluation discipline
 

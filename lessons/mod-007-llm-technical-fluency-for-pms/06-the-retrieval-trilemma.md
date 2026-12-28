@@ -40,7 +40,7 @@ Train a model (or an adapter such as LoRA) on examples of your task. The resulti
 
 **Best when.** The task shape is stable and you want to teach the model a **behaviour** (a tone, a format, a specific classification scheme) more than a **fact set**. Fine-tuning for *behaviour* is a well-understood pattern; fine-tuning for *knowledge* works but tends to be the more expensive, higher-maintenance way to solve "the model should know these facts."
 
-A widely-cited observation across practitioner literature is **"fine-tune for behaviour, RAG for knowledge."** It is a rough rule, not a law, but it is the rough rule most AI teams operate on.<!-- needs-research: find a canonical citation for the "fine-tune for behaviour, RAG for knowledge" heuristic; it appears in multiple provider blog posts and practitioner essays but not cleanly in primary literature -->
+A widely-repeated practitioner heuristic is **"fine-tune for behaviour, RAG for knowledge."** It tracks the split OpenAI's own fine-tuning documentation draws — that fine-tuning is for style, format, and reliability on a narrow task, while retrieval is the better lever for giving the model current or proprietary facts ([OpenAI fine-tuning guide](https://platform.openai.com/docs/guides/fine-tuning)). It is a rough rule, not a law, but it is the rough rule most AI teams operate on.
 
 ### Path C — Long context (just paste it in)
 
@@ -48,7 +48,7 @@ Put the whole corpus, or a per-request slice of it, into the prompt. Rely on the
 
 **Ship cost.** The lowest of the three. No index, no retraining, no vector store. Write the prompt, paste the content, call the model.
 
-**Run cost.** Per request: a **long** generation call. Expensive input tokens — potentially the whole corpus — on every call. The cost model is often 10–100× the RAG per-call cost, offset partially by prompt caching if the corpus is stable.<!-- needs-research: confirm the orders of magnitude at current pricing, factoring in prompt-cache rates -->
+**Run cost.** Per request: a **long** generation call. Expensive input tokens — potentially the whole corpus — on every call. The cost model is often one to two orders of magnitude higher than the RAG per-call cost at scale, offset significantly by prompt caching on stable prefixes (cached reads are discounted ≥90% at the major providers at the time of writing).
 
 **Maintenance.** Minimal. Change the content, re-paste. No index to rebuild.
 

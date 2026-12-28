@@ -13,7 +13,7 @@ A PM who can do this at the whiteboard, with the cost math in rough numbers, is 
 ## Prerequisites
 
 - You have read Chapters [3](../03-the-context-window-as-a-product-constraint.md), [5](../05-embeddings-and-vector-stores.md), [6](../06-the-retrieval-trilemma.md), and [9](../09-the-three-trade-off-questions.md). In particular, the side-by-side table in [Chapter 6](../06-the-retrieval-trilemma.md#the-cost-model-side-by-side) and the common sequence (long-context → RAG → fine-tune-for-behaviour).
-- You have access to current provider pricing — at least one frontier model's input and output per-million-token rate, and one embedding model's rate. The provider's public pricing page is the source of truth.<!-- needs-research: confirm current pricing-page URLs for the major providers; these change, and the exact numbers are not important — the method is -->
+- You have access to current provider pricing — at least one frontier model's input and output per-million-token rate, and one embedding model's rate. The provider's public pricing page (Anthropic, OpenAI, Google) is the source of truth; the exact numbers aren't the point of the exercise, the method is.
 - You have scratchpaper or a spreadsheet for the cost sketches.
 
 ## The three feature shapes
@@ -50,12 +50,12 @@ A feature that takes a user-uploaded contract (PDF, typically 20–80 pages) and
 
 ## Starter guidance
 
-- **Token estimates are rough.** You don't need to tokenize anything precisely. For prose, "1 token ≈ 0.75 words" is close enough. For PDFs, a dense business page is typically a few thousand tokens.<!-- needs-research: confirm the rule-of-thumb token-per-page numbers for business prose, legal prose, and code — these are in practitioner literature but not canonical -->
+- **Token estimates are rough.** You don't need to tokenize anything precisely. For prose, "1 token ≈ 0.75 words" is close enough. For PDFs, a typical business page lands in the high hundreds of tokens and a dense legal or technical page often runs over a thousand — exact numbers vary with formatting, so paste a representative page into a tokenizer to calibrate.
 - **Lean on the cost table in [Chapter 6](../06-the-retrieval-trilemma.md#the-cost-model-side-by-side).** Your three picks should land in three different cells of that table, and the justifications should reference the row that's dominant for each feature.
 - **Watch the "fine-tune for behaviour" clue.** Feature B is about a brand voice — behaviour, not knowledge. That is the signature case where fine-tuning (possibly combined with a short prompt) can be the right pick where RAG is not.
 - **Watch the "long context is right" clue.** Feature C has no persistent corpus — the content is the user's upload per call. RAG would be over-engineering; long context is almost always correct here.
 - **Watch the "RAG is right" clue.** Feature A has a large, frequently-updated corpus and needs citations. This is the canonical RAG shape.
-- **Prompt caching matters.** If you pick long-context for a feature with a stable prefix (brand voice, system prompt), include a one-line note about caching in the cost sketch. The caching rate roughly dominates the economics on stable-prefix long-context features.<!-- needs-research: confirm current prompt-caching pricing is still roughly a 10–25% hit rate across major providers -->
+- **Prompt caching matters.** If you pick long-context for a feature with a stable prefix (brand voice, system prompt), include a one-line note about caching in the cost sketch. Cached reads are discounted ≥90% at the major providers at the time of writing, so the hit rate — anywhere from ~20% on open-ended traffic to 70%+ on stable-prefix workloads — roughly dominates the economics on these features.
 - **Resist "one path for everything."** A roadmap that routes every feature to RAG is a roadmap that has not run this exercise. If your three picks all land on the same path, go back and check your corpus / traffic / staleness reads.
 
 ## Acceptance criteria

@@ -21,14 +21,14 @@ In a system-design review the engineer draws a diagram that includes "the agent 
 **What it exposes.**
 
 - **Blast radius.** A tool that reads data has a small blast radius; a tool that *writes* has a much larger one; a tool that writes to a system shared with other users is larger still. The brief's deny-list and the runtime's scoped credentials are what contain the blast radius. See [mod-006 Chapter 8](../mod-006-agent-design-autonomy-hitl-escalation/08-agent-triggered-escalation-and-audit-trails.md).
-- **Prompt injection.** A tool that returns content from an untrusted source (user-uploaded documents, web pages, email bodies) can inject instructions the model may follow. Mitigation is a defense-in-depth stack: scoped credentials, instruction isolation, dangerous-action confirmation, logging.<!-- needs-research: find a canonical primary reference on prompt injection in tool-using systems — Simon Willison's writing is practitioner-standard, academic references include Greshake et al.'s indirect prompt injection work -->
+- **Prompt injection.** A tool that returns content from an untrusted source (user-uploaded documents, web pages, email bodies) can inject instructions the model may follow — the "indirect prompt injection" class first characterised in [Greshake et al., *Not What You've Signed Up For*, ACM AISec '23](https://arxiv.org/abs/2302.12173). Mitigation is a defense-in-depth stack: scoped credentials, instruction isolation, dangerous-action confirmation, logging.
 - **Confusion of authority.** A tool call that succeeds looks the same to downstream systems as a human action. The audit trail ([mod-006 Chapter 8](../mod-006-agent-design-autonomy-hitl-escalation/08-agent-triggered-escalation-and-audit-trails.md)) is the thing that distinguishes.
 
 **PM question in review.** *"If the model misbehaves and calls every tool it can, what's the worst a single misbehaving run can do to a real system?"* If the honest answer is "nothing important, it's read-only," tool use is cheap. If the honest answer is "wipe a customer's data," you have a scoping conversation to have.
 
 ## Capability 2 — Code execution
 
-**What it is.** The model is given access to a sandboxed interpreter — typically Python, sometimes a shell, sometimes JavaScript — where it can write and run code. Providers offer this as a hosted feature (Anthropic's code execution tool, OpenAI's Code Interpreter, Google's code-execution tool); applications can also implement their own.<!-- needs-research: confirm current names and availability of hosted code-execution capabilities across Anthropic, OpenAI, Google -->
+**What it is.** The model is given access to a sandboxed interpreter — typically Python, sometimes a shell, sometimes JavaScript — where it can write and run code. All three major frontier providers ship a hosted version (Anthropic's `code_execution` tool, OpenAI's Code Interpreter inside the Assistants / Responses API, Google's Gemini code-execution tool); applications can also implement their own.
 
 **What it enables.**
 
@@ -47,7 +47,7 @@ In a system-design review the engineer draws a diagram that includes "the agent 
 
 ## Capability 3 — Computer use
 
-**What it is.** The model drives a computer — moves the cursor, clicks, types, reads screenshots — to operate applications the way a human would. Anthropic shipped computer use as a research preview capability in October 2024; OpenAI and other providers have shipped related capabilities under names like Operator, browser-use, and similar.<!-- needs-research: confirm Anthropic's October 2024 release and current status of computer use across providers; this is an actively evolving capability space -->
+**What it is.** The model drives a computer — moves the cursor, clicks, types, reads screenshots — to operate applications the way a human would. [Anthropic shipped computer use as a public beta on 22 October 2024](https://www.anthropic.com/news/3-5-models-and-computer-use) alongside the upgraded Claude 3.5 Sonnet; OpenAI and other providers have since shipped related capabilities under names like Operator, browser-use, and similar.
 
 **What it enables.**
 
@@ -66,7 +66,7 @@ In a system-design review the engineer draws a diagram that includes "the agent 
 
 ## Capability 4 — Long-horizon planning
 
-**What it is.** The model does not just answer the current turn; it plans over many turns, sets sub-goals, and executes against them. Current frontier models with large context windows and strong agentic post-training can sustain plans across dozens of steps. "Reasoning model" families (Anthropic's extended thinking, OpenAI's o-series, Google's deep-think) push this capability further.<!-- needs-research: confirm current status of reasoning-model families and their relationship to long-horizon planning capability — this is adjacent to but distinct from pure agent-loop length -->
+**What it is.** The model does not just answer the current turn; it plans over many turns, sets sub-goals, and executes against them. Current frontier models with large context windows and strong agentic post-training can sustain plans across dozens of steps. "Reasoning model" families — Anthropic's extended / adaptive thinking on Claude, OpenAI's o-series, and Google's Gemini Deep Think — push *per-turn* deliberation, which is adjacent to but not the same thing as agent-loop length; both contribute to long-horizon capability.
 
 **What it enables.**
 
@@ -103,10 +103,10 @@ These are *defaults to argue against*, not hard rules. The point is a PM in the 
 
 This chapter is product-level. Each capability has a deep safety practice:
 
-- **Tool-use safety and prompt-injection defences.** [Mod-009 Chapter on technical risk](../mod-009-responsible-ai-at-product-scope/README.md) at the product-scope level; `applied-ai-engineer` at the implementation level.<!-- needs-research: confirm the mod-009 chapter layout once that module's content lands -->
+- **Tool-use safety and prompt-injection defences.** [Mod-009](../mod-009-responsible-ai-at-product-scope/README.md) at the product-scope level — the primitives, disclosure, opt-out, and regulated-domain defaults; [`applied-ai-engineer`](https://github.com/ai-engineering-curriculum/applied-ai-engineer-learning) at the implementation level.
 - **Sandbox hardening for code execution.** `applied-ai-engineer`.
 - **Computer-use containment.** An active research and product frontier; `applied-ai-engineer` and `agentic-ai-engineer`.
-- **Long-horizon planning and alignment.** `ai-safety-researcher` — upstream of product-side mitigations.<!-- needs-research: confirm the `ai-safety-researcher` track exists in the AI Workforce curriculum -->
+- **Long-horizon planning and alignment.** Dedicated AI safety research — upstream of product-side mitigations and outside this curriculum's scope.
 
 ## Summary
 
